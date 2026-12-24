@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Kevin Lab · 个人工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fb;color:#18243d;font:14px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit}button{background:none;border:0;padding:0}svg{vertical-align:middle}main,header,footer{width:min(1120px,91%);margin:auto}header,footer,.row,nav,.quick,.brand,label,.tools{display:flex;align-items:center;gap:12px}header,footer,.row,.tools{justify-content:space-between}header{height:84px}.brand{font:bold 23px Arial;letter-spacing:-1px}.brand svg{width:36px}label{border:1px solid #e1e5ef;background:white;border-radius:11px;padding:8px 12px;color:#62718c;gap:7px}input{width:178px;border:none;background:none;outline:none;color:#18243d}label:focus-within{outline:2px solid #4065ef}kbd{border:1px solid #dce0ec;border-radius:5px;padding:2px 6px;font:12px monospace}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(106deg,#e8efff,#dce9ff);border-radius:24px;padding:37px 42px 41px}.land{position:absolute;height:100%;right:0;top:0;z-index:-1}time{color:#3254a7;font:600 13px Arial;letter-spacing:1px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.7px;line-height:1.25;margin:13px 0 26px}.quick{flex-wrap:wrap;gap:9px}.quick a{font-weight:600;padding:10px 17px;border-radius:11px;background:white;box-shadow:0 3px 12px #1728520a}.quick a:first-child{color:white;background:#3058e6}.quick a:hover{box-shadow:0 4px 16px #0b339532}.quick svg{margin-right:7px}.tools{margin:33px 0 18px}h2{font-size:22px;margin:0}nav{gap:3px;flex-wrap:wrap}nav button{color:#56647c;padding:7px 14px;border-radius:20px;font-size:13px}nav button:hover{background:#e9edf6}nav button[aria-pressed=true]{background:#192743;color:white}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}article{position:relative;background:white;border:1px solid #e5e9f1;border-radius:19px;padding:23px;transition:.18s;box-shadow:0 3px 6px #1d3a7403}article:hover,article:focus-within{border-color:#9db2fc;transform:translateY(-3px);box-shadow:0 10px 25px #2036650d}article a:after{content:'';position:absolute;inset:0;border-radius:19px}.tile{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--t);color:var(--c)}.star{z-index:1;position:relative;padding:8px;color:#95a1b6}.star:hover,.star[aria-pressed=true]{color:#dc9012}.star[aria-pressed=true] svg{fill:#ffce65}h3{margin:16px 0 4px;font-size:19px}p{color:#69768c;margin:0;font-size:14px}.bottom{margin-top:24px;font-size:12px;color:#68768e}.bottom b{font-size:13px;color:#3058dc}.bottom svg{margin-left:4px}footer{margin:32px auto;padding:19px 0 28px;border-top:1px solid #e1e6ef;color:#6c788c;font-size:12px}footer button:hover{color:#3058dc}dialog{max-width:min(440px,90%);border:none;border-radius:20px;padding:28px;color:inherit}dialog p{margin:16px 0}dialog::backdrop{background:#17274a66}dialog a,#empty button{color:#3058dc;font-weight:bold}#empty{padding:44px;text-align:center}#empty button{margin-left:12px}
+@media(max-width:940px){#grid{grid-template-columns:1fr 1fr}.hero{padding:30px}.land{right:-100px}.tools{flex-wrap:wrap}}
+@media(max-width:650px){header{height:69px}.brand{font-size:19px;gap:7px}.brand svg{width:30px}input{width:103px;font-size:13px}kbd{display:none}.hero{padding:25px 20px 85px}.land{height:128px;right:-22px;top:auto;bottom:0}.quick a{padding:8px 12px;font-size:13px}h1{margin:10px 0 17px}.tools{margin:22px 0 13px;gap:9px}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap;padding:6px 10px}#grid{grid-template-columns:1fr;gap:12px}article{padding:18px}.tile{width:40px;height:40px}h3{margin-top:10px}.bottom{margin-top:15px}footer{flex-wrap:wrap}}
+</style></head><body>
+<header><a class="brand" href="./"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#3058e6"/><path fill="white" d="M9 8h5v9l8-9h6L19 18l9 10h-6l-8-9v9H9Z"/></svg>Kevin Lab</a><label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索工作台" aria-label="搜索工作台"><kbd>/</kbd></label></header>
+<main><section class="hero">
+<svg class="land" viewBox="0 0 690 255" aria-hidden="true"><defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient><mask id="m"><rect width="690" height="255" fill="url(#fade)"/></mask></defs>
+<circle cx="504" cy="100" r="56" fill="#ffaf63"/><g mask="url(#m)" id="ridges"></g><path d="M347 56q10-2 16 6 4-10 14-12m-60 34q8-1 12 5 3-8 11-9m63-48q7-1 11 5 2-7 10-8" fill="none" stroke="#284c92" stroke-width="2.2" stroke-linecap="round"/></svg>
+<time></time><h1>你好，Kevin</h1><div class="quick"></div></section>
+<div class="tools"><h2>我的工作台</h2><nav aria-label="项目分类"></nav></div><section id="grid" aria-live="polite"></section><div id="empty" hidden><span></span><button>查看全部</button></div>
+<footer><span>Kevin Lab　 /　 Personal Workspace</span><button onclick="document.querySelector('dialog').showModal()">使用与数据说明 ↗</button></footer>
+</main>
+<dialog><div class="row"><h2>使用与数据说明</h2><button aria-label="关闭" onclick="this.closest('dialog').close()">关闭 ✕</button></div><p>点星标收藏工具，首页优先显示最近收藏的两个快捷入口。按 / 搜索，按 Enter 打开第一项。</p><p>收藏和提词稿只保存在本浏览器。迁移旧稿时，请先在原版开拍中导出备份，再用新版的「导入」恢复。</p><p>标有「需登录」的工具沿用原站点权限。知局需登录有权访问的 GitHub 账号，下载原始 HTML 后用浏览器打开。配套 PDF 和音频需另行恢复。</p></dialog>
+<script>
+const $=q=>document.querySelector(q)
+const ridges=[
+['#adc8fa','#91b4ee','M0 200 Q95 190 180 150 T300 128 L345 112 362 118 427 79 465 109 480 104 520 136 610 71 690 111'],
+['#719afa','#608cf1','M0 230 Q140 185 225 182 T360 158 L420 137 447 143 515 117 532 123 628 76 690 95'],
+['#3867e3','#658cf8','M0 240 C140 242 190 172 299 177 S429 232 519 167 S640 104 690 117'],
+['#1f46b9','#4166d6','M0 258 Q125 241 226 222 T411 217 Q470 228 545 208 T690 151']]
+$('#ridges').innerHTML=ridges.map(([c,s,d])=>'<path fill="'+c+'" d="'+d+' V280 H0Z"/>'+Array.from({length:30},(_,i)=>'<path fill="none" stroke="'+s+'" stroke-width=".8" transform="translate(0 '+(i*5)+')" d="'+d+'"/>').join('')).join('')
+const icons=['M4 5h12v14H4z M16 10l6-4v12l-6-4Z','M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4M13 21h8','M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M3 6h7l2 2h9v12H3z M3 11h18','M4 20V10m6 10V4m6 16v-8m5 8V7','M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z','M5 19L19 5M6 5h13v13']
+const icon=(i,w=20)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
+const items=[
+['开拍口播','创作','整理灵感、撰写脚本，跟着提词器练习口播。','./video-studio/','写口播稿','本站工具','#6546cb','#efeaff'],
+['公众号一键排版','创作','调整字号与段落，预览后复制到公众号。','./wechat-editor/','排版文章','本站工具','#07845b','#ddf6eb'],
+['能力固本','成长','梳理组织发展、人才培养与培训实践。','https://kevin-otd-studio-3ba1.wang1220311147.chatgpt.site','固本培元','需登录','#2759d8','#e6eeff'],
+['知局 · 职场攻略','成长','按场景检索职场问题，浏览阅读目录。','https://github.com/wang1220311147-lab/-Kevin-Lab/blob/main/career-guide/知局工作台.html','获取知局','离线版 · GitHub 登录','#bd620c','#ffefdd'],
+['个人案例集','作品','整理项目素材，编排和预览个人作品。','https://kevin-wang-portfolio-studio-1222.wang1220311147.chatgpt.site','查看案例','需登录','#ba4769','#ffe7ef'],
+['LOTTO LAB','数据','查看双色球与大乐透开奖数据，逐期复盘。','https://lotto-data-lab.wang1220311147.chatgpt.site','开奖复盘','需登录','#00778a','#def5f7']]
+let stars=[],cat='全部',q=$('input')
+try{let v=JSON.parse(localStorage.klStars);if(Array.isArray(v))stars=[...new Set(v.filter(i=>Number.isInteger(i)&&items[i]))]}catch{}
+function render(){
+ $('.quick').innerHTML=[...new Set([...stars,0,1])].slice(0,2).map(i=>'<a href="'+items[i][3]+'">'+icon(i,16)+items[i][4]+'</a>').join('')
+ $('nav').innerHTML=['全部','创作','成长','作品','数据','收藏'].map(x=>'<button aria-pressed="'+(cat===x)+'">'+x+'</button>').join('')
+ $('#grid').innerHTML=items.map(([title,type,desc,url,short,state,c,t],i)=>{
+ if(!(cat==='全部'||cat===type||cat==='收藏'&&stars.includes(i))||!(title+type+desc+short+['视频 提词器','微信','HR OTD','知识库','作品集','彩票预测'][i]).toLowerCase().includes(q.value.trim().toLowerCase()))return ''
+ let saved=stars.includes(i)
+ return '<article style="--c:'+c+';--t:'+t+'"><div class="row"><span class="tile">'+icon(i,25)+'</span><button class="star" data-i="'+i+'" aria-label="'+(saved?'取消收藏':'收藏')+title+'" aria-pressed="'+saved+'">'+icon(6)+'</button></div><h3><a href="'+url+'">'+title+'</a></h3><p>'+desc+'</p><div class="bottom row">'+state+'<b>'+(i===3?'前往下载':'打开工作台')+icon(7,15)+'</b></div></article>'
+ }).join('')
+ $('#empty').hidden=!!$('#grid').children.length
+ $('#empty span').textContent=cat==='收藏'&&!stars.length?'点卡片右上角的星标添加收藏。':'没有找到相关工具。'
+}
+$('nav').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;render()}}
+$('#grid').onclick=e=>{let b=e.target.closest('button');if(!b)return;let i=+b.dataset.i;stars=stars.includes(i)?stars.filter(j=>j!==i):[i,...stars];try{localStorage.klStars=JSON.stringify(stars)}catch{}render();$('[data-i="'+i+'"]')?.focus({preventScroll:true})}
+q.oninput=()=>{cat='全部';render()}
+$('#empty button').onclick=()=>{q.value='';q.oninput()}
+document.onkeydown=e=>{if($('dialog').open)return;if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}else if(e.key==='Enter'&&document.activeElement===q)$('#grid a')?.click()}
+function clock(){let d=new Date,h=d.getHours();$('time').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});$('h1').textContent=(h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'，Kevin'}
+clock();setInterval(clock,60000);render()
+</script></body></html>

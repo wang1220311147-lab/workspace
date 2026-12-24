@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>公众号排版编辑器</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e6e8ee; --text:#222; --muted:#717888; --accent:#ff7a1a;
+    --shadow:0 12px 32px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+  .topbar{padding:16px 22px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+  .title{font-size:20px;font-weight:800}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-size:14px}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .shell{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;padding:18px;min-height:calc(100vh - 76px)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+  .panel-hd{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel-title{font-size:16px;font-weight:800}
+  .toolbar{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fafbfc}
+  .tool{height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;font-size:13px}
+  .toolbar-note{font-size:12px;color:var(--muted);margin-left:auto}
+  .stats-float{position:fixed;right:16px;bottom:16px;z-index:40;width:min(520px,calc(100vw - 32px));background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 42px rgba(15,23,42,.18);backdrop-filter:blur(12px);overflow:hidden}
+  .stats-float-header{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #edf0f4;font-size:12px;font-weight:750;color:#343945}
+  .stats-float-header button{border:0;background:#f2f4f7;border-radius:7px;padding:4px 9px;font-size:11px;color:#535b68;cursor:pointer}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:9px}
+  .stats-float.collapsed .stats-grid{display:none}
+  .stat-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;background:linear-gradient(180deg,#fff,#fcfcfd)}
+  .stat-label{font-size:10px;color:var(--muted);margin-bottom:5px;white-space:nowrap}
+  .stat-value{font-size:18px;font-weight:800;line-height:1.2;color:#252525;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-unit{font-size:10px;font-weight:500;color:var(--muted);margin-left:2px}
+  .prompt-card{padding:14px 16px 15px;border-bottom:1px solid var(--line);background:#fffdf9}
+  .prompt-card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .prompt-card-title{font-size:14px;font-weight:800}
+  .prompt-card-desc{font-size:11px;color:var(--muted);margin-top:3px}
+  .prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prompt-field label{display:block;font-size:12px;color:#596171;margin-bottom:5px}
+  .prompt-field textarea{width:100%;min-height:68px;height:68px;resize:vertical;border:1px solid #e3e5e9;border-radius:9px;padding:9px 10px;font-family:inherit;font-size:13px;line-height:1.55;background:#fff}
+  .prompt-field textarea:focus{border-color:#f5a36b;box-shadow:0 0 0 3px rgba(255,122,26,.09)}
+  .prompt-status{font-size:11px;color:#8a5b36;min-height:15px;margin-top:7px}
+  textarea{width:100%;min-height:560px;border:0;outline:0;resize:vertical;padding:18px;font-size:14px;line-height:1.8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .preview-wrap{padding:20px;background:#eef1f5;flex:1;overflow:auto}
+  .paper{max-width:760px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.08);padding:30px 24px}
+  .footer{padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .settings{padding:14px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#fcfcfd}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff}
+  .field input[type="file"]{padding:8px 10px}
+  .help{padding:12px 18px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.8;background:#fffdf9}
+  .help code{background:#fff4ea;padding:2px 6px;border-radius:6px;color:#9a4b00}
+  .hidden{position:absolute;left:-9999px;top:-9999px}
+  @media (max-width:980px){.shell{grid-template-columns:1fr}.toolbar-note{width:100%;margin-left:0}}
+  @media (max-width:560px){.stats-float{right:8px;bottom:8px;width:calc(100vw - 16px)}.stats-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px}.stat-card{padding:7px 4px}.stat-label{font-size:9px}.stat-value{font-size:15px}.stat-unit{font-size:9px}.prompt-grid{grid-template-columns:1fr}.prompt-field textarea{height:60px;min-height:60px}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="title">公众号排版编辑器</div>
+      <div class="sub">默认：段前0、段后16、行间距2、字间距1；正文15 / part 序号24橙色加粗 / part 标题18橙色加粗</div>
+    </div>
+    <div class="top-actions">
+      <a href="../" style="color:inherit;text-decoration:none;font-size:13px">‹ 工作台</a><button class="btn" id="loadDemoBtn">载入示例</button>
+      <button class="btn" id="formatBtn">一键排版</button>
+      <button class="btn primary" id="copyBtn">复制到公众号</button>
+    </div>
+  </div>
+
+  <div class="stats-float" id="statsFloat" aria-live="polite">
+    <div class="stats-float-header">
+      <span>文章统计 · 实时更新</span>
+      <button type="button" id="toggleStatsBtn">收起</button>
+    </div>
+<div class="stats-grid" aria-live="polite" aria-label="文章统计">
+        <div class="stat-card"><div class="stat-label">正文字符数</div><div class="stat-value" id="statChars">0<span class="stat-unit">字</span></div></div>
+        <div class="stat-card"><div class="stat-label">正文段落</div><div class="stat-value" id="statParagraphs">0<span class="stat-unit">段</span></div></div>
+        <div class="stat-card"><div class="stat-label">Part 数量</div><div class="stat-value" id="statParts">0<span class="stat-unit">个</span></div></div>
+        <div class="stat-card"><div class="stat-label">标题数量</div><div class="stat-value" id="statHeadings">0<span class="stat-unit">个</span></div></div>
+        <div class="stat-card"><div class="stat-label">预计阅读</div><div class="stat-value" id="statReading">0<span class="stat-unit">分钟</span></div></div>
+      </div>
+  </div>
+
+  <div class="shell">
+    <section class="panel">
+      <div class="panel-hd">
+        <div class="panel-title">编辑区</div>
+        <div style="font-size:12px;color:var(--muted)">推荐结构：<code># 01</code> + <code>## part 标题</code>（每个 part 序号前自动插入分隔图）</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-card-header">
+          <div>
+            <div class="prompt-card-title">AI 公众号创作提示词</div>
+            <div class="prompt-card-desc">填写主题与初步观点后，一键复制完整提示词；未填写的项目会保留空白。</div>
+          </div>
+          <button class="btn primary" type="button" id="copyPromptBtn">复制创作提示词</button>
+        </div>
+        <div class="prompt-grid">
+          <div class="prompt-field">
+            <label for="promptTopic">文章主题</label>
+            <textarea id="promptTopic" placeholder="例如：为什么很多组织会容忍不合格的管理者？"></textarea>
+          </div>
+          <div class="prompt-field">
+            <label for="promptInitialView">我的初步观点</label>
+            <textarea id="promptInitialView" placeholder="写下你目前的判断、困惑或想讨论的角度（选填）"></textarea>
+          </div>
+        </div>
+        <div class="prompt-status" id="promptStatus" aria-live="polite"></div>
+      </div>
+      <div class="toolbar">
+        <button class="tool" data-wrap="**|**">黑色加粗</button>
+        <button class="tool" data-wrap="<orange>|</orange>">橙色</button>
+        <button class="tool" data-wrap="<orange-bold>|</orange-bold>">橙色加粗</button>
+        <button class="tool" data-wrap="<u>|</u>">下划线</button>
+        <button class="tool" data-line="# ">一级标题</button>
+        <button class="tool" data-line="## ">二级标题</button>
+        <span class="toolbar-note">支持语法：<code>**加粗**</code>、<code>&lt;orange&gt;</code>、<code>&lt;orange-bold&gt;</code>、<code>&lt;u&gt;</code></span>
+      </div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="footer"><span id="stat">0 字 · 0 行</span><span>输入时实时统计 · Ctrl / ⌘ + Enter：刷新排版</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-hd"><div class="panel-title">样式与预览</div><div style="font-size:12px;color:var(--muted)">上传你的 PNG 分隔线后，part 之间会自动插入</div></div>
+      <div class="settings">
+        <div class="field">
+          <label>强调色</label>
+          <input type="color" id="accentColor" value="#ff7a1a" />
+        </div>
+        <div class="field">
+          <label>分隔线图片 URL</label>
+          <input type="text" id="dividerUrl" placeholder="可粘贴图片链接" />
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>上传分隔线 PNG</label>
+          <input type="file" id="dividerFile" accept="image/png,image/*" />
+        </div>
+      </div>
+      <div class="preview-wrap"><div class="paper" id="preview"></div></div>
+      <div class="help">
+        <div><strong>排版规则</strong></div>
+        <div>1. 每个 part 先写一级标题序号，例如 <code># 01</code>、<code># 02</code>。</div>
+        <div>2. 序号下方紧跟二级标题，例如 <code>## 如何构建一个完整的结构化思维过程</code>。</div>
+        <div>3. 正文强调建议：<code>**黑色加粗**</code>、<code>&lt;orange&gt;橙色&lt;/orange&gt;</code>、<code>&lt;orange-bold&gt;橙色加粗&lt;/orange-bold&gt;</code>、<code>&lt;u&gt;下划线&lt;/u&gt;</code>。</div>
+        <div>4. 分隔线使用你提供的 PNG 图片，只会自动出现在每个 part 序号上方；分割线只放在每个 part 序号上方，分割线与前后内容各保留一行空白；每个 part 标题下方也保留一行空白后再进入正文。</div>
+      </div>
+    </section>
+  </div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const config = {
+    accent: '#ff7a1a',
+    dividerUrl: '',
+    dividerData: "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%2720%27%3E%3Cpath d=%27M0 10H276M324 10H600%27 stroke=%27%23ddd%27/%3E%3Ccircle cx=%27300%27 cy=%2710%27 r=%274%27 fill=%27%23ff7a1a%27/%3E%3C/svg%3E",
+    bodySize: 15,
+    h1Size: 24,
+    h2Size: 18,
+    lineHeight: 2,
+    sideIndent: 8,
+    letterSpacing: 1,
+    paragraphBefore: 0,
+    paragraphAfter: 16
+  };
+
+  const demo = `# 01
+## 写下一个具体的瞬间
+
+一篇文章可以从一个小问题开始。**今天有什么细节值得记住？**
+
+# 02
+## 留一点空间
+
+<orange-bold>用颜色标出重点</orange-bold>，用段落控制节奏。确认预览效果后，复制到公众号编辑器。`;
+
+  const promptTemplate = "请根据以下主题撰写一篇中文公众号文章。以一个具体的情境开篇，每节聚焦一个观点，分节使用 # 01 和 ## 标题，重点用 **加粗**，不要编造案例和数据。主题为 {{TOPIC}}。初步观点为 {{INITIAL_VIEW}}。";
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function getDividerSrc(){ return (config.dividerData || config.dividerUrl || '').trim(); }
+
+  function dividerHtml(){
+    const src = getDividerSrc();
+    if(!src) return '';
+    return `<p style="margin:16px ${config.sideIndent}px 16px;line-height:1;font-size:0;"><img src="${escapeHtml(src)}" style="display:block;width:100%;height:auto;max-width:100%;margin:0;padding:0;" alt="divider" /></p>`;
+  }
+
+  function parseInline(raw){
+    let s = escapeHtml(raw);
+    s = s.replace(/&lt;orange-bold&gt;([\s\S]*?)&lt;\/orange-bold&gt;/gi, `<span style="color:${config.accent};font-weight:700;">$1</span>`);
+    s = s.replace(/&lt;orange&gt;([\s\S]*?)&lt;\/orange&gt;/gi, `<span style="color:${config.accent};">$1</span>`);
+    s = s.replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, '<u style="text-underline-offset:2px;">$1</u>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight:700;">$1</strong>');
+    return s;
+  }
+
+  function renderMarkdown(md){
+    const lines = String(md || '').replace(/\r\n?/g,'\n').split('\n');
+    const out = [];
+    const pStyle = `margin:${config.paragraphBefore}px ${config.sideIndent}px ${config.paragraphAfter}px;font-size:${config.bodySize}px;line-height:${config.lineHeight};letter-spacing:${config.letterSpacing}px;color:#222;`;
+    let i=0, h1Count=0;
+    const isUl = s => /^\s*[-+*]\s+/.test(s);
+    while(i < lines.length){
+      const line = lines[i];
+      if(!line.trim()){ i++; continue; }
+      if(/^\s*\[\[divider\]\]\s*$/i.test(line)){ out.push(dividerHtml()); i++; continue; }
+      if(/^\s*#\s+/.test(line)){
+        const headingText = line.replace(/^\s*#\s+/, '').trim();
+        const isPartNumber = /^\d{1,2}$/.test(headingText);
+        if(isPartNumber) out.push(dividerHtml());
+        const marginBottom = isPartNumber ? 8 : config.paragraphAfter;
+        out.push(`<p style="margin:0 ${config.sideIndent}px ${marginBottom}px;font-size:${config.h1Size}px;line-height:1.45;letter-spacing:${config.letterSpacing}px;color:${config.accent};font-weight:800;">${parseInline(headingText)}</p>`);
+        i++; continue;
+      }
+      if(/^\s*##\s+/.test(line)){
+        out.push(`<p style="margin:0 ${config.sideIndent}px ${config.paragraphAfter}px;font-size:${config.h2Size}px;line-height:1.6;letter-spacing:${config.letterSpacing}px;color:${config.accent};font-weight:800;">${parseInline(line.replace(/^\s*##\s+/,''))}</p>`);
+        i++; continue;
+      }
+      if(/^\s*>\s?/.test(line)){
+        const quote=[];
+        while(i<lines.length && /^\s*>\s?/.test(lines[i])){ quote.push(lines[i].replace(/^\s*>\s?/,'')); i++; }
+        out.push(`<blockquote style="margin:${config.paragraphBefore}px ${config.sideIndent}px ${config.paragraphAfter}px;padding:12px 14px;background:#fff7f0;border-left:3px solid ${config.accent};color:#555;">${quote.map(t=>`<p style="margin:0;line-height:${config.lineHeight};">${parseInline(t)}</p>`).join('')}</blockquote>`);
+        continue;
+      }
+      if(isUl(line)){
+        const items=[];
+        while(i<lines.length && isUl(lines[i])){ items.push(lines[i].replace(/^\s*[-+*]\s+/,'')); i++; }
+        out.push(`<ul style="margin:${config.paragraphBefore}px ${config.sideIndent}px ${config.paragraphAfter}px;padding-left:1.5em;font-size:${config.bodySize}px;line-height:${config.lineHeight};letter-spacing:${config.letterSpacing}px;">${items.map(it=>`<li style="margin:0 0 7px;">${parseInline(it)}</li>`).join('')}</ul>`);
+        continue;
+      }
+      const para=[line.trim()];
+      i++;
+      while(i<lines.length && lines[i].trim() && !/^\s*#\s+/.test(lines[i]) && !/^\s*##\s+/.test(lines[i]) && !/^\s*\[\[divider\]\]\s*$/i.test(lines[i]) && !/^\s*>\s?/.test(lines[i]) && !isUl(lines[i])){
+        para.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p style="${pStyle}">${para.map(parseInline).join('<br />')}</p>`);
+    }
+    return out.join('\n');
+  }
+
+  function articleHtml(){
+    return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;word-break:break-word;overflow-wrap:anywhere;">${renderMarkdown($('editor').value)}</div>`;
+  }
+
+  function updateArticleStats(){
+    const source = $('editor').value || '';
+    const normalizedSource = source.replace(/\r\n?/g,'\n');
+    const lines = normalizedSource.split('\n');
+    const visibleText = ($('preview').innerText || $('preview').textContent || '').replace(/\s/g,'');
+    const chars = visibleText.length;
+
+    // 按空行分块统计正文段落；排除独立标题、分隔线和纯列表块。
+    const blocks = normalizedSource.split(/\n\s*\n+/).map(block=>block.trim()).filter(Boolean);
+    let paragraphs = 0;
+    for(const block of blocks){
+      const blockLines = block.split('\n').map(line=>line.trim()).filter(Boolean);
+      if(!blockLines.length) continue;
+      if(blockLines.every(line => /^#{1,6}\s+/.test(line) || /^\[\[divider\]\]$/i.test(line) || /^[-*_]{3,}$/.test(line))) continue;
+      if(blockLines.every(line => /^[-+*]\s+/.test(line) || /^\d+[.)]\s+/.test(line))) continue;
+      paragraphs += 1;
+    }
+
+    const partCount = lines.filter(line => /^\s*#\s+\d{1,3}\s*$/.test(line)).length;
+    const headingCount = lines.filter(line => /^\s*#{1,6}\s+/.test(line)).length;
+    const readingMinutes = chars ? Math.max(1, Math.ceil(chars / 500)) : 0;
+
+    $('statChars').innerHTML = `${chars.toLocaleString('zh-CN')}<span class="stat-unit">字</span>`;
+    $('statParagraphs').innerHTML = `${paragraphs}<span class="stat-unit">段</span>`;
+    $('statParts').innerHTML = `${partCount}<span class="stat-unit">个</span>`;
+    $('statHeadings').innerHTML = `${headingCount}<span class="stat-unit">个</span>`;
+    $('statReading').innerHTML = `${readingMinutes}<span class="stat-unit">分钟</span>`;
+    $('stat').textContent = `${chars.toLocaleString('zh-CN')} 字（不含空白） · ${paragraphs} 段 · ${source.length} 字符 · ${lines.length} 行`;
+  }
+
+  function render(){
+    $('preview').innerHTML = articleHtml();
+    updateArticleStats();
+    document.documentElement.style.setProperty('--accent', config.accent);
+  }
+
+  async function copyRich(){
+    const html = articleHtml();
+    const plain = $('preview').innerText || $('preview').textContent || '';
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        const item = new ClipboardItem({
+          'text/html': new Blob([`<!--StartFragment-->${html}<!--EndFragment-->`], {type:'text/html'}),
+          'text/plain': new Blob([plain], {type:'text/plain'})
+        });
+        await navigator.clipboard.write([item]);
+        alert('已复制富文本，可直接粘贴到公众号编辑器。');
+        return;
+      }
+    }catch(e){}
+    const div = document.createElement('div');
+    div.contentEditable = 'true';
+    div.className='hidden';
+    div.innerHTML = html;
+    document.body.appendChild(div);
+    const range = document.createRange();
+    range.selectNodeContents(div);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+    div.remove();
+    alert('已复制富文本，可直接粘贴到公众号编辑器。');
+  }
+
+  function insertWrap(before, after){
+    const ta = $('editor');
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const selected = ta.value.slice(start,end) || '强调内容';
+    ta.setRangeText(before + selected + after, start, end, 'select');
+    ta.focus(); render();
+  }
+
+  function insertLinePrefix(prefix){
+    const ta = $('editor');
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const value = ta.value;
+    const lineStart = value.lastIndexOf('\n', Math.max(0,start-1)) + 1;
+    let lineEnd = value.indexOf('\n', end); if(lineEnd<0) lineEnd = value.length;
+    const block = value.slice(lineStart, lineEnd) || '标题';
+    const lines = block.split('\n').map(line => prefix + line.replace(/^\s*#{1,2}\s+/, ''));
+    ta.setRangeText(lines.join('\n'), lineStart, lineEnd, 'select');
+    ta.focus(); render();
+  }
+
+  function insertText(text){
+    const ta = $('editor');
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    ta.setRangeText(text, start, end, 'end');
+    ta.focus(); render();
+  }
+
+  document.querySelectorAll('[data-wrap]').forEach(btn => btn.addEventListener('click', () => {
+    const [before, after] = btn.dataset.wrap.split('|');
+    insertWrap(before, after);
+  }));
+  document.querySelectorAll('[data-line]').forEach(btn => btn.addEventListener('click', () => insertLinePrefix(btn.dataset.line)));
+  document.querySelectorAll('[data-insert]').forEach(btn => btn.addEventListener('click', () => insertText(btn.dataset.insert)));
+
+  $('accentColor').addEventListener('input', e => { config.accent = e.target.value; render(); });
+  $('dividerUrl').addEventListener('input', e => { config.dividerUrl = e.target.value.trim(); if(config.dividerUrl) config.dividerData=''; render(); });
+  $('dividerFile').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { config.dividerData = String(reader.result || ''); $('dividerUrl').value=''; config.dividerUrl=''; render(); };
+    reader.readAsDataURL(file);
+  });
+
+  async function copyPlainText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+    }
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly','');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    temp.style.pointerEvents = 'none';
+    document.body.appendChild(temp);
+    temp.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    temp.remove();
+    if(!ok) throw new Error('clipboard unavailable');
+    return true;
+  }
+
+  $('copyPromptBtn').addEventListener('click', async () => {
+    const topic = $('promptTopic').value.trim();
+    const initialView = $('promptInitialView').value.trim();
+    const result = promptTemplate
+      .replace('{{TOPIC}}', () => topic)
+      .replace('{{INITIAL_VIEW}}', () => initialView);
+    try{
+      await copyPlainText(result);
+      $('promptStatus').textContent = topic || initialView
+        ? '提示词已复制：已填入你填写的内容，未填写的字段保留空白。'
+        : '完整提示词已复制，主题与初步观点均保留空白。';
+    }catch(e){
+      $('promptStatus').textContent = '浏览器未能自动复制，请检查剪贴板权限后重试。';
+    }
+  });
+
+  $('toggleStatsBtn').addEventListener('click', () => {
+    const widget = $('statsFloat');
+    const collapsed = widget.classList.toggle('collapsed');
+    $('toggleStatsBtn').textContent = collapsed ? '展开' : '收起';
+  });
+
+  $('editor').addEventListener('input', render);
+  $('formatBtn').addEventListener('click', render);
+  $('copyBtn').addEventListener('click', copyRich);
+  $('loadDemoBtn').addEventListener('click', () => { $('editor').value = demo; render(); });
+  document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); render(); } });
+
+  $('editor').value = demo;
+  render();
+})();
+</script>
+</body>
+</html>
