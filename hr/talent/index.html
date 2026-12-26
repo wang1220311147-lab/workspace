@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FOURIER Organization & Talent OS V5.2.2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<section id="loginScreen" class="login-screen">
+  <div class="login-visual">
+    <div class="fourier-logo"><i></i><b>FOURIER</b></div>
+    <div class="login-copy">
+      <p class="eyebrow light">ORGANIZATION & TALENT OS · V5.2.2</p>
+      <h1>看清组织，<br>持续经营人才。</h1>
+      <p>将组织架构、HC、人员事实、人才盘点与人才行动放在同一个组织上下文中。所有账号看到同一套页面，权限仅决定可看/可编辑以及可访问的一级部门范围。</p>
+      <div class="login-flow"><span>组织全景</span><b>→</b><span>编制经营</span><b>→</b><span>人才盘点</span><b>→</b><span>人才行动</span></div>
+    </div>
+    <small>Delivery Preview · 正式版对接花名册与服务端权限</small>
+  </div>
+  <div class="login-panel">
+    <form id="loginForm" class="login-card">
+      <p class="eyebrow">ORGANIZATION DATA WORKSPACE</p>
+      <h2>登录组织人才工作台</h2>
+      <p class="muted">同一套工作台，两种权限模式：可编辑 / 只读；组织范围按一级部门配置。</p>
+      <label>账号<input id="username" value="admin" autocomplete="username" required placeholder="请输入账号"></label>
+      <p id="loginError" class="error-text"></p>
+      <button class="btn primary wide">进入工作台 <span>→</span></button>
+      <div class="demo-users">
+        <p>演示角色</p>
+        <button type="button" data-fill="admin"><b>admin</b><span>系统管理员 · 全集团可编辑</span></button>
+        <button type="button" data-fill="hr_rd"><b>hr_rd</b><span>研发HR · 研发范围可编辑</span></button>
+        <button type="button" data-fill="viewer_rd"><b>viewer_rd</b><span>研发负责人 · 研发范围只读</span></button>
+        <button type="button" data-fill="viewer_group"><b>viewer_group</b><span>集团管理层 · 全集团只读</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="logo"><i></i><div><b>FOURIER OS</b><small>Organization & Talent</small></div></div>
+    <nav id="nav">
+      <p>决策总览</p>
+      <button data-view="dashboard" class="active"><span>⌂</span>组织人才驾驶舱</button>
+      <p>组织经营</p>
+      <button data-view="org"><span>◇</span>组织架构</button>
+      <button data-view="hc"><span>▦</span>编制管理</button>
+      <button data-view="people"><span>◎</span>管理者</button>
+      <p>人才经营</p>
+      <button data-view="talents"><span>◉</span>人才地图</button>
+      <button data-view="review"><span>✓</span>人才盘点</button>
+      <button data-view="calibration"><span>⌗</span>九宫格校准</button>
+      <button data-view="actions"><span>↗</span>人才行动</button>
+      <p>报告与治理</p>
+      <button data-view="report"><span>▤</span>组织人才报告</button>
+      <button data-view="changes"><span>↕</span>变更流水</button>
+      <button data-view="data"><span>⇅</span>数据与权限</button>
+    </nav>
+    <div class="side-user">
+      <div id="avatar" class="avatar">A</div><div><b id="sideName">管理员</b><small id="sideRole">总管理员</small></div><button id="logoutBtn" title="退出">↪</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><p id="pageKicker">ORGANIZATION & TALENT OVERVIEW</p><h1 id="pageTitle">组织人才驾驶舱</h1></div>
+      <div class="top-actions">
+        <span id="accessBadge" class="access-badge">可编辑</span>
+        <button id="scopeBtn" class="scope-btn">全集团 ▾</button>
+        <button class="btn secondary" data-action="export">导出当前数据</button>
+      </div>
+    </header>
+    <section id="viewRoot" class="view-root"></section>
+  </main>
+</div>
+<div id="modal" class="modal hidden" aria-hidden="true"><div class="modal-mask" data-close-modal></div><div class="modal-card"><button class="modal-x" data-close-modal>×</button><div id="modalContent"></div></div></div>
+<input id="talentInput" type="file" accept=".xlsx" hidden>
+<input id="orgInput" type="file" accept=".xlsx" hidden>
+<input id="jsonInput" type="file" accept=".json" hidden>
+<input id="historyInput" type="file" accept=".xlsx" hidden>
+<script src="vendor/jszip.min.js"></script>
+<script src="xlsx-local.js"></script>
+<script src="app.js"></script>
+<a style="position:fixed;right:12px;bottom:10px;z-index:2147483646;background:#132f3c;color:white;border-radius:20px;padding:7px 12px;font:12px sans-serif;text-decoration:none" href="../">‹ HR 总览 · 演示版</a></body>
+</html>

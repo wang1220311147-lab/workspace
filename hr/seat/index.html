@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>示例工位管理工作站 V1.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div><strong>FOURIER</strong><span>Space OS</span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="mini-label">本地工作站</div>
+        <div class="mini-copy">数据保存在当前浏览器，可随时导出 JSON 备份。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">组织与空间管理</div>
+          <h1 id="pageTitle">工位总览</h1>
+        </div>
+        <div class="top-actions">
+          <label class="compact-field">权限预览
+            <select id="roleSelect">
+              <option value="admin">管理员</option>
+              <option value="adminOffice">行政</option>
+              <option value="hrbp">HRBP</option>
+              <option value="leader">部门负责人</option>
+              <option value="employee">普通员工</option>
+            </select>
+          </label>
+          <label class="compact-field">办公地点
+            <select id="siteSelect"></select>
+          </label>
+          <label class="compact-field">楼层
+            <select id="floorSelect"></select>
+          </label>
+          <button class="btn ghost" id="saveDraftBtn">保存草稿</button>
+          <button class="btn primary" id="publishBtn">发布当前布局</button>
+        </div>
+      </header>
+
+      <section id="viewRoot" class="view-root"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <input id="fileInput" type="file" hidden />
+  <script src="app.js"></script>
+<a style="position:fixed;right:12px;bottom:10px;z-index:2147483646;background:#132f3c;color:white;border-radius:20px;padding:7px 12px;font:12px sans-serif;text-decoration:none" href="../">‹ HR 总览 · 演示版</a></body>
+</html>

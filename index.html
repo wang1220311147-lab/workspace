@@ -36,7 +36,7 @@ const items=[
 let stars=[],cat='全部',q=$('input')
 try{let v=JSON.parse(localStorage.klStars);if(Array.isArray(v))stars=[...new Set(v.filter(i=>Number.isInteger(i)&&items[i]))]}catch{}
 function render(){
- $('.quick').innerHTML=[...new Set([...stars,0,1])].slice(0,2).map(i=>'<a href="'+items[i][3]+'">'+icon(i,16)+items[i][4]+'</a>').join('')
+ $('.quick').innerHTML='<a href="./hr/">HR 专业工作台 ↗</a>'+[...new Set([...stars,0,1])].slice(0,2).map(i=>'<a href="'+items[i][3]+'">'+icon(i,16)+items[i][4]+'</a>').join('')
  $('nav').innerHTML=['全部','创作','成长','作品','数据','收藏'].map(x=>'<button aria-pressed="'+(cat===x)+'">'+x+'</button>').join('')
  $('#grid').innerHTML=items.map(([title,type,desc,url,short,state,c,t],i)=>{
  if(!(cat==='全部'||cat===type||cat==='收藏'&&stars.includes(i))||!(title+type+desc+short+['视频 提词器','微信','HR OTD','知识库','作品集','彩票预测'][i]).toLowerCase().includes(q.value.trim().toLowerCase()))return ''
